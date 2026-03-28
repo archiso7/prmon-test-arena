@@ -39,9 +39,11 @@ function loadConfig() {
 function setupEventListeners() {
   // Search handler
   document.getElementById('search-input')?.addEventListener('input', (e) => {
-    const query = e.target.value;
-    appState.searchHistory.push(query);
-    performSearch(query);
+    const query = sanitizeInput(e.target.value);
+    if (query) {
+      appState.searchHistory.push(query);
+      performSearch(query);
+    }
   });
 
   // Theme toggle

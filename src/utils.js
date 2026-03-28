@@ -2,10 +2,39 @@
  * Utility functions for PR-mon Test Arena
  */
 
-// Sanitize user input (basic version)
+// Sanitize user input — prevent XSS attacks
 function sanitizeInput(input) {
   if (typeof input !== 'string') return '';
-  return input.trim();
+
+  const DANGEROUS_PATTERNS = [
+    /<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi,
+    /on\w+\s*=\s*["'][^"']*["']/gi,
+    /javascript\s*:/gi,
+    /data\s*:\s*text\/html/gi,
+  ];
+
+  let sanitized = input.trim();
+
+  // Strip HTML tags
+  sanitized = sanitized.replace(/<[^>]*>/g, '');
+
+  // Encode special characters
+  sanitized = sanitized
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;');
+
+  // Check for dangerous patterns in original input
+  for (const pattern of DANGEROUS_PATTERNS) {
+    if (pattern.test(input)) {
+      console.warn('XSS attempt detected and blocked');
+      return '';
+    }
+  }
+
+  return sanitized;
 }
 
 // Format a date nicely
