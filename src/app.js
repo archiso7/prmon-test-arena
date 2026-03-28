@@ -4,6 +4,7 @@
  */
 
 const { sanitizeInput, formatDate, deepMerge } = require('./utils');
+const { initTheme, toggleTheme: themeToggle } = require('./theme');
 const config = require('./config.json');
 
 // Application state
@@ -59,11 +60,9 @@ function performSearch(query) {
   renderResults(results);
 }
 
-// Toggle theme
+// Toggle theme (now uses theme module)
 function toggleTheme() {
-  appState.theme = appState.theme === 'light' ? 'dark' : 'light';
-  document.body.className = appState.theme;
-  console.log('Theme toggled to:', appState.theme);
+  appState.theme = themeToggle();
 }
 
 // Render search results
