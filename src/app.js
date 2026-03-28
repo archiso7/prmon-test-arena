@@ -16,23 +16,16 @@ let appState = {
 
 // Initialize the application
 function init() {
-  console.log('Initializing PR-mon Test Arena...');
-  console.log('pls work');
-  console.log('debug: app state ->', JSON.stringify(appState));
-
   appState.initialized = true;
   loadConfig();
   setupEventListeners();
-
-  console.log('TODO: remove this before PR');
-  console.log('App initialized successfully');
 }
 
 // Load configuration
 function loadConfig() {
   appState.theme = config.defaultTheme || 'light';
   appState.maxResults = config.maxResults || 50;
-  console.log('Config loaded:', config);
+
 }
 
 // Setup event listeners
@@ -52,7 +45,7 @@ function setupEventListeners() {
 
 // Perform search
 function performSearch(query) {
-  console.log('Searching for:', query);
+
   const results = mockDatabase.filter(item =>
     item.name.toLowerCase().includes(query.toLowerCase())
   );
@@ -63,7 +56,7 @@ function performSearch(query) {
 function toggleTheme() {
   appState.theme = appState.theme === 'light' ? 'dark' : 'light';
   document.body.className = appState.theme;
-  console.log('Theme toggled to:', appState.theme);
+
 }
 
 // Render search results
