@@ -1,0 +1,22 @@
+{
+  "appName": "PR-mon Test Arena",
+  "version": "1.0.0",
+  "defaultTheme": "light",
+  "maxResults": 50,
+  "apiEndpoint": "https://api.example.com/v1",
+  "features": {
+    "search": true,
+    "darkMode": false,
+    "notifications": true,
+    "analytics": false
+  },
+  "database": {
+    "host": "localhost",
+    "port": 5432,
+    "name": "prmon_test",
+    "pool": {
+      "min": 2,
+      "max": 10
+    }
+  }
+}
